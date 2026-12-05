@@ -640,13 +640,13 @@ body {
     padding: 6px 10px;
   }
 
-  /* Family photo crop avvakunda full ga kanipinchadaniki */
-  #tab-home {
-    background-size: contain !important;
-    background-repeat: no-repeat !important;
-    background-position: center center !important;
-    background-color: #111827; /* Photo paina & kinda dark background */
-    height: calc(100vh - 95px);
+/* Photo <img> tag ayithe crop avvakunda full ga kanipinchadaniki */
+  #tab-home img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background-color: #111827;
   }
 
   /* Clock & Date bottom edge lo cut avvakunda paiki jarapadaniki */
