@@ -151,10 +151,17 @@ window.submitFamilyRequest = async function (enteredName) {
   });
 
   if (window.emailjs) {
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    emailjs.init("cmBP0YUp181vLROBf");
+    emailjs.send("service_tf9z2pv", "template_hzul3al", {
       from_name: enteredName,
+      name: enteredName,
+      message: `${enteredName} is requesting access to FamilySpace. Open your site Approvals tab to Accept.`,
       to_email: "saidesaraju18@gmail.com"
-    }).catch(() => {});
+    }).then(() => {
+      console.log("Email sent!");
+    }).catch((err) => {
+      console.error("Email error:", err);
+    });
   }
 
   onSnapshot(doc(db, "family_members", memberId), (snap) => {
