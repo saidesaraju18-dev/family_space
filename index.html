@@ -6,11 +6,118 @@
   <title>Our Family Space</title>
   <link rel="stylesheet" href="style.css?v=105" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <style>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     .tab-section { display: none !important; }
     .tab-section.active { display: block !important; }
-    body.home-locked { height: 100dvh !important; overflow: hidden !important; }
+    body.home-locked { height: 100dvh !important; overflow: hidden !important; background: #000000 !important; }
     .hidden { display: none !important; }
+
+    /* COMPLETE BLACK FULL SCREEN + CENTER BOX WITH LARGE LETTERS */
+    .access-gate {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      background: #000000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 20px !important;
+      z-index: 9999 !important;
+    }
+
+    .gate-card {
+      background: #111111 !important;
+      border: 2px solid #333333 !important;
+      border-radius: 20px !important;
+      padding: 40px 32px !important;
+      width: 100% !important;
+      max-width: 460px !important;
+      text-align: center !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    .gate-icon {
+      font-size: 3.5rem !important;
+      margin-bottom: 12px !important;
+    }
+
+    .gate-card h2 {
+      color: #ffffff !important;
+      font-size: 2.2rem !important;
+      font-weight: 800 !important;
+      margin-bottom: 8px !important;
+      letter-spacing: 0.5px !important;
+    }
+
+    .gate-card p {
+      color: #a1a1aa !important;
+      font-size: 1.05rem !important;
+      margin-bottom: 28px !important;
+    }
+
+    #access-form {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 18px !important;
+      text-align: left !important;
+    }
+
+    .gate-label {
+      color: #ffffff !important;
+      font-size: 1.35rem !important;
+      font-weight: 700 !important;
+      display: block !important;
+      margin-bottom: 6px !important;
+    }
+
+    #gate-name-input {
+      width: 100% !important;
+      padding: 16px 18px !important;
+      font-size: 1.3rem !important;
+      font-weight: 600 !important;
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #4f46e5 !important;
+      border-radius: 12px !important;
+      outline: none !important;
+    }
+
+    #gate-name-input::placeholder {
+      color: #71717a !important;
+    }
+
+    #gate-submit-btn {
+      width: 100% !important;
+      padding: 16px !important;
+      font-size: 1.35rem !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+      border: none !important;
+      border-radius: 12px !important;
+      cursor: pointer !important;
+      margin-top: 6px !important;
+      transition: transform 0.2s ease, opacity 0.2s ease !important;
+    }
+
+    #gate-submit-btn:hover {
+      opacity: 0.92 !important;
+      transform: translateY(-2px) !important;
+    }
+
+    .gate-status {
+      margin-top: 20px !important;
+      padding: 14px !important;
+      border-radius: 10px !important;
+      background: #1e293b !important;
+      color: #38bdf8 !important;
+      font-size: 1.1rem !important;
+      font-weight: 700 !important;
+    }
+
+    /* NAVBAR & BUTTON HOVER TRANSITIONS */
     .nav-btn { transition: all 0.3s ease !important; }
     .nav-btn:hover { background: #e0e7ff !important; border-color: #6366f1 !important; color: #3730a3 !important; transform: translateY(-2px); }
     .nav-btn.active { background: linear-gradient(135deg, #2563eb, #4f46e5) !important; color: #fff !important; border-color: transparent !important; }
@@ -34,15 +141,18 @@
 </head>
 <body class="home-locked">
 
-  <!-- 1. LOCK SCREEN: ONLY THIS CENTER BOX OPENS FIRST -->
+<!-- 1. LOCK SCREEN: COMPLETE BLACK BACKGROUND + CENTER BOX WITH LARGE LETTERS -->
   <div id="access-gate" class="access-gate">
     <div class="gate-card">
       <div class="gate-icon">🔐</div>
       <h2>FamilySpace</h2>
-      <p>Private Family Portal. Enter your name below to request access.</p>
+      <p>Private Family Portal</p>
       <form id="access-form">
-        <input type="text" id="gate-name-input" placeholder="Enter your name (e.g., Apparao, Mom)" required maxlength="30" />
-        <button type="submit" id="gate-submit-btn">📩 Request for Access</button>
+        <div>
+          <label for="gate-name-input" class="gate-label">Name :</label>
+          <input type="text" id="gate-name-input" placeholder="Enter your name..." required maxlength="30" />
+        </div>
+        <button type="submit" id="gate-submit-btn">Request for Access</button>
       </form>
       <div id="gate-status" class="gate-status hidden"></div>
     </div>
