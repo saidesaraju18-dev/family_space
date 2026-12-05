@@ -68,7 +68,6 @@ body {
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.18);
 }
 
-/* Active Tab Color Transition */
 .nav-btn.active {
   background: linear-gradient(135deg, #2563eb, #4f46e5);
   border-color: transparent;
@@ -92,8 +91,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* FULL-SCREEN FAMILY WALLPAPER HOME PAGE (NO CENTER BOX, CLEAR FACES) */
-/* FULL-SCREEN FAMILY WALLPAPER HOME PAGE (100% OPEN PHOTO + LIVE CLOCK) */
+/* FULL-SCREEN FAMILY WALLPAPER HOME PAGE */
 .full-wallpaper {
   position: relative;
   width: 100%;
@@ -104,7 +102,6 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Sleek Floating Real-Time Clock & Date Pill (Bottom-Right Corner) */
 /* Floating Round Analog Clock + Larger Date (Bottom-Right Corner) */
 .live-datetime-widget {
   position: absolute;
@@ -115,6 +112,7 @@ body {
   align-items: center;
   gap: 0.65rem;
   user-select: none;
+  z-index: 50;
 }
 
 /* Circular Glass Analog Clock */
@@ -197,24 +195,6 @@ body {
   letter-spacing: 0.3px;
   color: #ffffff;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-}
-
-@media (max-width: 600px) {
-  .live-datetime-widget {
-    bottom: 14px;
-    right: 14px;
-  }
-  .round-clock {
-    width: 96px;
-    height: 96px;
-  }
-  .hour-hand { height: 22px; }
-  .minute-hand { height: 32px; }
-  .second-hand { height: 35px; }
-  .live-date {
-    font-size: 1.1rem;
-    padding: 0.4rem 1rem;
-  }
 }
 
 /* SHARED PAGE CONTAINER */
@@ -308,6 +288,17 @@ body {
 
 .drop-zone small {
   color: #64748b;
+}
+
+.cta-btn.primary-glow {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  border: none;
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .status-banner {
@@ -559,19 +550,16 @@ body {
   transform: translateY(-4px);
 }
 
-.media-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  display: block;
-  cursor: zoom-in;
-}
-
+.media-card img,
 .media-card video {
   width: 100%;
   height: 210px;
   object-fit: cover;
   display: block;
+}
+
+.media-card img {
+  cursor: zoom-in;
 }
 
 .media-meta {
@@ -620,62 +608,77 @@ body {
   padding: 2.5rem;
   grid-column: 1 / -1;
 }
-/* FINAL MOBILE FIX - Clear Photo, No Dark Modal, Visible Clock */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE ADJUSTMENTS (FULL PHOTO + CLEAN UI)
+   ========================================================= */
 @media (max-width: 768px) {
-  /* 1. Navbar & Buttons neat ga */
   .navbar {
-    padding: 8px 10px !important;
+    padding: 6px 10px;
   }
 
   .nav-container {
-    flex-direction: column !important;
-    gap: 8px !important;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .brand {
+    font-size: 1.25rem;
   }
 
   .nav-boxes {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 6px !important;
+    justify-content: center;
+    gap: 6px;
   }
 
   .nav-btn {
-    font-size: 11px !important;
-    padding: 5px 9px !important;
+    font-size: 0.76rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 8px;
   }
 
-  /* 2. Photo full ga & bright ga kanipinchadaniki */
-  #tab-home {
-    background-size: contain !important;
-    background-repeat: no-repeat !important;
-    background-position: center center !important;
-    background-color: #f8fafc !important; /* Clean light background */
-    height: calc(100vh - 105px) !important;
-    position: relative !important;
+  /* Family Photo: Full width, zero cropping, everyone clearly visible */
+  .full-wallpaper {
+    min-height: calc(100vh - 96px);
+    height: calc(100vh - 96px);
+    background-size: contain;
+    background-position: center 22%;
+    background-color: #0f172a;
   }
 
-  #tab-home img {
-    width: 100% !important;
-    height: auto !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
+  /* Clock & Date: Crisp, compact & cleanly visible at bottom-right */
+  .live-datetime-widget {
+    position: fixed;
+    bottom: 18px;
+    right: 14px;
+    gap: 0.45rem;
   }
 
-  /* 3. Broken 'Full view' modal & dark overlay hide cheyyadaniki */
-  #image-modal,
-  .modal,
-  .lightbox {
-    display: none !important;
+  .round-clock {
+    width: 92px;
+    height: 92px;
   }
 
-  /* 4. Clock & Date clear ga, normal size lo kanipinchadaniki */
-  .clock-widget,
-  .analog-clock-container,
-  .clock-container {
-    position: fixed !important;
-    bottom: 20px !important;
-    right: 16px !important;
-    transform: none !important;
-    z-index: 50 !important;
+  .hour-hand {
+    height: 22px;
+  }
+
+  .minute-hand {
+    height: 31px;
+  }
+
+  .second-hand {
+    height: 35px;
+  }
+
+  .live-date {
+    font-size: 1rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 10px;
   }
 }
