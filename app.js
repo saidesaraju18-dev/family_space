@@ -103,6 +103,9 @@ function unlockWebsiteForUser(name) {
   currentMemberName = name;
   localStorage.setItem("family_approved_name", name);
   if (accessGate) accessGate.classList.add("hidden");
+  const mainWrapper = document.getElementById("main-app-wrapper");
+  if (mainWrapper) mainWrapper.classList.remove("hidden");
+
   document.getElementById("active-user-display").textContent = name;
   document.getElementById("upload-user-display").textContent = name;
 
