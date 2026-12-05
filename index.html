@@ -13,6 +13,7 @@
       if (!name) return;
       var lower = name.toLowerCase();
       if (lower === 'santosh' || lower === 'sai santosh' || lower === 'sai santosh desaraju') {
+        localStorage.removeItem('family_member_id');
         localStorage.setItem('family_approved_name', name);
         document.getElementById('access-gate').classList.add('hidden');
         document.getElementById('main-app-wrapper').classList.remove('hidden');
