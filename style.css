@@ -583,3 +583,43 @@ body {
     height: calc(100vh - 115px);
   }
 }
+/* CLOCK + VISIBLE MONTH & DATE BELOW IT */
+.live-datetime-widget {
+  position: fixed !important;
+  bottom: 38px !important;
+  right: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  z-index: 90 !important;
+}
+
+.live-date {
+  display: block !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  padding: 6px 14px !important;
+  border-radius: 12px !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+@media (max-width: 768px) {
+  .live-datetime-widget {
+    bottom: 42px !important;
+    right: 14px !important;
+  }
+  .round-clock {
+    width: 82px !important;
+    height: 82px !important;
+  }
+  .live-date {
+    font-size: 0.95rem !important;
+    padding: 5px 12px !important;
+  }
+}
