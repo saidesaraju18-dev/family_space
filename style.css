@@ -620,6 +620,45 @@ body {
   padding: 2.5rem;
   grid-column: 1 / -1;
 }
+/* Mobile Screen Adjustments */
+@media (max-width: 768px) {
+  /* Navbar buttons mobile lo neat ga fit avvadaniki */
+  .nav-container {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .nav-boxes {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  /* Family photo crop avvakunda full ga kanipinchadaniki */
+  #tab-home {
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-color: #111827; /* Photo paina & kinda dark background */
+    height: calc(100vh - 95px);
+  }
+
+  /* Clock & Date bottom edge lo cut avvakunda paiki jarapadaniki */
+  .clock-container,
+  .analog-clock,
+  #clock-wrapper {
+    bottom: 30px !important;
+    right: 16px !important;
+    transform: scale(0.85);
+    transform-origin: bottom right;
+  }
+}
 
 .hidden {
   display: none !important;
