@@ -136,16 +136,7 @@ if (currentMemberId) {
   });
 }
 
-gateForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const enteredName = gateInput.value.trim();
-  if (!enteredName) return;
-
-  if (ADMIN_NAMES.includes(enteredName.toLowerCase())) {
-    unlockWebsiteForUser(enteredName);
-    return;
-  }
-
+window.submitFamilyRequest = async function (enteredName) {
   const memberId = "member_" + Date.now();
   localStorage.setItem("family_member_id", memberId);
   currentMemberId = memberId;
@@ -171,7 +162,7 @@ gateForm.addEventListener("submit", async (e) => {
       unlockWebsiteForUser(snap.data().name);
     }
   });
-});
+};
 
 // Admin Approvals List
 const requestsList = document.getElementById("requests-list");
