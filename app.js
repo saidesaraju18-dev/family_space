@@ -26,6 +26,10 @@ const firebaseConfig = {
 // =========================================================
 const CLOUDINARY_CLOUD_NAME = "lyimvg7r";
 const CLOUDINARY_UPLOAD_PRESET = "family_web";
+// 3. EMAILJS CONFIG (Replace with your EmailJS keys for instant email alerts)
+const EMAILJS_PUBLIC_KEY = "cmBP0YUp18lvLROBf";   // <-- Line 29: Ikkada Public Key paste cheyyandi
+const EMAILJS_SERVICE_ID = "service_tf9z2pv";   // <-- Line 30: Ikkada Service ID paste cheyyandi
+const EMAILJS_TEMPLATE_ID = "template_hzul3al"; // <-- Line 31: Ikkada Template ID paste cheyyandi
 
 // Navigation Tab Switcher
 window.switchTab = function (tabName) {
