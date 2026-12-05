@@ -297,11 +297,13 @@ document.querySelectorAll(".emoji-chip").forEach((chip) => {
   chip.addEventListener("click", () => sendFamilyMessage(chip.dataset.emoji));
 });
 
-// Upload Tab
+// Upload Tab (Saves ONLY to Gallery - Does NOT clutter Chatbox)
 const dedicatedFileInput = document.getElementById("dedicated-file-input");
 dedicatedFileInput.addEventListener("change", () => {
   const file = dedicatedFileInput.files[0];
-  document.getElementById("selected-file-name").textContent = file ? `✅ Selected: ${file.name}` : "Click here to choose a Photo or Video";
+  document.getElementById("selected-file-name").textContent = file
+    ? `✅ Selected: ${file.name}`
+    : "Click here to choose a Photo or Video";
 });
 
 document.getElementById("dedicated-upload-form").addEventListener("submit", async (e) => {
@@ -314,21 +316,23 @@ document.getElementById("dedicated-upload-form").addEventListener("submit", asyn
   const statusEl = document.getElementById("dedicated-upload-status");
   const btn = document.getElementById("dedicated-upload-btn");
   btn.disabled = true;
-  statusEl.textContent = "⏳ Uploading...";
+  statusEl.textContent = "⏳ Uploading to Gallery...";
 
   try {
     const mediaUrl = await uploadToCloudinary(file);
     const mediaType = file.type.startsWith("video/") ? "video" : "image";
-    await addDoc(collection(db, "family_messages"), {
+
+    await addDoc(collection(db, "family_gallery"), {
       sender,
       text,
       mediaUrl,
       mediaType,
       createdAt: serverTimestamp()
     });
+
     e.target.reset();
     document.getElementById("selected-file-name").textContent = "Click here to choose a Photo or Video";
-    statusEl.textContent = "✅ Uploaded!";
+    statusEl.textContent = "✅ Uploaded to Gallery!";
     setTimeout(() => {
       statusEl.textContent = "";
       window.switchTab("media");
@@ -404,9 +408,10 @@ onSnapshot(collection(db, "family_documents"), (snapshot) => {
   });
 });
 
-// Gallery & Messages
+// Gallery & Messages (Combines Dedicated Gallery Uploads + Chat Media)
 let currentFilter = "all";
-let allMediaItems = [];
+let chatMediaItems = [];
+let galleryOnlyItems = [];
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -418,6 +423,14 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
 });
 
 function renderGallery() {
+  const allMediaItems = [...chatMediaItems, ...galleryOnlyItems];
+  const photoCount = allMediaItems.filter((i) => i.mediaType === "image").length;
+  const videoCount = allMediaItems.filter((i) => i.mediaType === "video").length;
+
+  document.getElementById("count-all").textContent = allMediaItems.length;
+  document.getElementById("count-photos").textContent = photoCount;
+  document.getElementById("count-videos").textContent = videoCount;
+
   mediaGalleryGrid.innerHTML = "";
   const filtered = allMediaItems.filter((item) => (currentFilter === "all" ? true : item.mediaType === currentFilter));
   if (filtered.length === 0) {
@@ -438,12 +451,18 @@ function renderGallery() {
   });
 }
 
+onSnapshot(query(collection(db, "family_gallery"), orderBy("createdAt", "asc")), (snapshot) => {
+  galleryOnlyItems = [];
+  snapshot.forEach((docSnap) => {
+    galleryOnlyItems.push(docSnap.data());
+  });
+  renderGallery();
+});
+
 onSnapshot(query(collection(db, "family_messages"), orderBy("createdAt", "asc")), (snapshot) => {
   connectionStatus.textContent = "● Live Connected";
   chatMessagesDiv.innerHTML = "";
-  allMediaItems = [];
-  let photoCount = 0;
-  let videoCount = 0;
+  chatMediaItems = [];
 
   if (snapshot.empty) {
     chatMessagesDiv.innerHTML = `<p class="empty-state">No messages yet. Say hello!</p>`;
@@ -460,9 +479,7 @@ onSnapshot(query(collection(db, "family_messages"), orderBy("createdAt", "asc"))
       mediaHtml = data.mediaType === "video"
         ? `<video src="${data.mediaUrl}" controls class="msg-media"></video>`
         : `<img src="${data.mediaUrl}" alt="Photo" class="msg-media" onclick="openLightbox('${data.mediaUrl}', '${escapeHtml(data.sender)}')" />`;
-      allMediaItems.push(data);
-      if (data.mediaType === "video") videoCount++;
-      else photoCount++;
+      chatMediaItems.push(data);
     }
 
     bubble.innerHTML = `
@@ -474,9 +491,6 @@ onSnapshot(query(collection(db, "family_messages"), orderBy("createdAt", "asc"))
     chatMessagesDiv.appendChild(bubble);
   });
 
-  document.getElementById("count-all").textContent = photoCount + videoCount;
-  document.getElementById("count-photos").textContent = photoCount;
-  document.getElementById("count-videos").textContent = videoCount;
   renderGallery();
   chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
 });
