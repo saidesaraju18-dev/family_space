@@ -2,29 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Our Family Space</title>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=20" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-<body>
-  <!-- Top Interactive Navigation Bar -->
+<body class="home-locked">
+  <!-- ONE-TIME NAME ACCESS GATE -->
+  <div id="access-gate" class="access-gate">
+    <div class="gate-card">
+      <div class="gate-icon">🏡</div>
+      <h2>Welcome to FamilySpace</h2>
+      <p>Enter your name to join our private family space.</p>
+      <form id="access-form">
+        <input type="text" id="gate-name-input" placeholder="Enter your name (e.g., Santosh, Mom)" required maxlength="30" />
+        <button type="submit" id="gate-submit-btn">Continue ➤</button>
+      </form>
+      <div id="gate-status" class="gate-status hidden"></div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
   <header class="navbar">
     <div class="nav-container">
       <div class="brand" onclick="switchTab('home')">🏡 <span>FamilySpace</span></div>
       <nav class="nav-boxes">
-        <button class="nav-btn active" data-tab="home">🏠 Home</button>
-        <button class="nav-btn" data-tab="upload">⬆️ Upload Photos/Videos</button>
-        <button class="nav-btn" data-tab="chat">💬 Chatbox</button>
-        <button class="nav-btn" data-tab="media">🖼️ Photos/Videos</button>
+        <button type="button" class="nav-btn active" data-tab="home">🏠 Home</button>
+        <button type="button" class="nav-btn" data-tab="chat">💬 Chatbox</button>
+        <button type="button" class="nav-btn" data-tab="upload">⬆️ Upload</button>
+        <button type="button" class="nav-btn" data-tab="media">🖼️ Gallery</button>
+        <button type="button" class="nav-btn" data-tab="docs">📄 Imp Docs/PDFs</button>
+        <button type="button" class="nav-btn hidden" id="admin-nav-btn" data-tab="admin">🛡️ Approvals (<span id="pending-count">0</span>)</button>
       </nav>
     </div>
   </header>
 
-<!-- PAGE 1: FULL-SCREEN FAMILY PHOTO + ROUND ANALOG CLOCK & LARGE DATE -->
+  <!-- PAGE 1: HOME -->
   <section id="tab-home" class="tab-section active">
     <div class="full-wallpaper" id="full-wallpaper">
       <div class="live-datetime-widget">
-        <!-- Round Analog Clock -->
         <div class="round-clock">
           <span class="clock-mark mark-12">12</span>
           <span class="clock-mark mark-3">3</span>
@@ -35,121 +51,144 @@
           <div class="hand second-hand" id="second-hand"></div>
           <div class="clock-center-dot"></div>
         </div>
-
-        <!-- Larger Calendar Date Below -->
         <div id="live-date" class="live-date">5th Dec</div>
       </div>
     </div>
   </section>
 
-  <!-- PAGE 2: UPLOAD PHOTOS / VIDEOS -->
-  <section id="tab-upload" class="tab-section">
-    <div class="page-container">
-      <div class="interactive-card upload-box">
-        <div class="card-badge">📸 Instant Family Cloud Upload</div>
-        <h2>Upload Photos or Videos</h2>
-        <p>Choose any photo or video from your phone or laptop—it will appear live for all family members immediately.</p>
-
-        <form id="dedicated-upload-form" class="styled-form">
-          <div class="input-group">
-            <label for="upload-sender-name">Your Name</label>
-            <input type="text" id="upload-sender-name" placeholder="e.g., Santosh, Mom, Dad" required />
-          </div>
-
-          <div class="input-group">
-            <label for="upload-caption">Caption / Memory Note (Optional)</label>
-            <input type="text" id="upload-caption" placeholder="e.g., Sunday family dinner or Vizag beach trip!" />
-          </div>
-
-          <label for="dedicated-file-input" class="drop-zone" id="drop-zone-label">
-            <span class="drop-icon">📁</span>
-            <strong id="selected-file-name">Click here to choose a Photo or Video</strong>
-            <small>Supports JPG, PNG, MP4, MOV</small>
-          </label>
-          <input type="file" id="dedicated-file-input" accept="image/*,video/*" hidden required />
-
-          <button type="submit" id="dedicated-upload-btn" class="cta-btn primary-glow full-width">
-            🚀 Upload & Share with Family
-          </button>
-          <p id="dedicated-upload-status" class="status-banner"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGE 3: REAL-TIME INTERACTIVE CHATBOX -->
+  <!-- PAGE 2: CHATBOX -->
   <section id="tab-chat" class="tab-section">
     <div class="page-container">
       <div class="chat-shell">
-        <!-- Chat Top Bar -->
         <div class="chat-topbar">
-          <div class="chat-title-area">
+          <div>
             <h2>💬 Family Live Chatbox</h2>
             <span id="connection-status" class="live-indicator">● Connecting...</span>
           </div>
-          <div class="user-identity">
-            <label for="sender-name">Your Name:</label>
-            <input type="text" id="sender-name" placeholder="Enter your name" maxlength="25" />
-          </div>
+          <div class="logged-user-badge">👤 <strong id="active-user-display">Family</strong></div>
         </div>
-
-        <!-- Live Chat Feed -->
         <div id="chat-messages" class="chat-feed">
-          <p class="empty-state">Loading family messages...</p>
+          <p class="empty-state">Loading messages...</p>
         </div>
-
-        <!-- Quick Emoji Reaction Strip -->
         <div class="quick-reactions">
-          <span>Quick Send:</span>
+          <span>Quick:</span>
           <button type="button" class="emoji-chip" data-emoji="❤️">❤️</button>
           <button type="button" class="emoji-chip" data-emoji="😂">😂</button>
           <button type="button" class="emoji-chip" data-emoji="👍">👍</button>
           <button type="button" class="emoji-chip" data-emoji="🎉">🎉</button>
           <button type="button" class="emoji-chip" data-emoji="🙏">🙏</button>
-          <button type="button" class="emoji-chip" data-emoji="Good Morning Family! ☀️">☀️ Good Morning</button>
+          <button type="button" class="emoji-chip" data-emoji="Good Morning! ☀️">☀️ Good Morning</button>
         </div>
-
         <div id="chat-feedback" class="chat-alert hidden"></div>
-
-        <!-- Chat Message & Attachment Input -->
         <form id="chat-form" class="chat-composer">
-          <label for="chat-file-input" class="media-clip-btn" title="Send Photo or Video">📎</label>
+          <label for="chat-file-input" class="media-clip-btn" title="Send Photo/Video">📎</label>
           <input type="file" id="chat-file-input" accept="image/*,video/*" hidden />
-          <input type="text" id="message-input" placeholder="Type a message to everyone..." autocomplete="off" />
+          <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off" />
           <button type="submit" id="send-btn" class="send-action-btn">Send ➤</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- PAGE 4: INTERACTIVE PHOTOS / VIDEOS GALLERY -->
+  <!-- PAGE 3: UPLOAD -->
+  <section id="tab-upload" class="tab-section">
+    <div class="page-container">
+      <div class="upload-box">
+        <div class="card-badge">📸 Instant Family Cloud Upload</div>
+        <h2>Upload Photos or Videos</h2>
+        <p>Posting as <strong id="upload-user-display">Family Member</strong></p>
+        <form id="dedicated-upload-form" class="styled-form">
+          <div class="input-group">
+            <label for="upload-caption">Caption / Memory Note (Optional)</label>
+            <input type="text" id="upload-caption" placeholder="e.g., Sunday family dinner!" />
+          </div>
+          <label for="dedicated-file-input" class="drop-zone">
+            <span class="drop-icon">📁</span>
+            <strong id="selected-file-name">Click here to choose a Photo or Video</strong>
+            <small>Supports JPG, PNG, MP4, MOV</small>
+          </label>
+          <input type="file" id="dedicated-file-input" accept="image/*,video/*" hidden required />
+          <button type="submit" id="dedicated-upload-btn" class="cta-btn primary-glow">🚀 Upload & Share</button>
+          <p id="dedicated-upload-status" class="status-banner"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: GALLERY -->
   <section id="tab-media" class="tab-section">
     <div class="page-container">
       <div class="gallery-toolbar">
         <div>
           <h2>🖼️ Family Photos & Videos</h2>
-          <p class="subtext">Click any photo to view full screen</p>
+          <p class="subtext">Tap any photo to view full screen</p>
         </div>
         <div class="filter-pills">
-          <button class="filter-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
-          <button class="filter-btn" data-filter="image">📸 Photos (<span id="count-photos">0</span>)</button>
-          <button class="filter-btn" data-filter="video">🎥 Videos (<span id="count-videos">0</span>)</button>
+          <button type="button" class="filter-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="image">📸 Photos (<span id="count-photos">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="video">🎥 Videos (<span id="count-videos">0</span>)</button>
         </div>
       </div>
-
       <div id="media-gallery-grid" class="gallery-grid">
-        <p class="empty-state">No photos or videos shared yet. Go to Upload Photos/Videos to add one!</p>
+        <p class="empty-state">No photos or videos shared yet.</p>
       </div>
     </div>
   </section>
 
-  <!-- Full-Screen Photo Lightbox Modal -->
+  <!-- PAGE 5: IMPORTANT DOCS / PDFs -->
+  <section id="tab-docs" class="tab-section">
+    <div class="page-container">
+      <div class="docs-layout">
+        <div class="upload-box">
+          <div class="card-badge">📂 Family Vault</div>
+          <h2>Important Documents & PDFs</h2>
+          <p>Store tickets, IDs, bills, or PDFs safely for everyone.</p>
+          <form id="doc-upload-form" class="styled-form">
+            <div class="input-group">
+              <label for="doc-title">Document Title</label>
+              <input type="text" id="doc-title" placeholder="e.g., Train Tickets, Ration Card" required />
+            </div>
+            <label for="doc-file-input" class="drop-zone">
+              <span class="drop-icon">📄</span>
+              <strong id="selected-doc-name">Choose PDF, Document, or Image</strong>
+              <small>Supports PDF, DOC, DOCX, JPG, PNG</small>
+            </label>
+            <input type="file" id="doc-file-input" accept=".pdf,.doc,.docx,image/*" hidden required />
+            <button type="submit" id="doc-upload-btn" class="cta-btn primary-glow">💾 Save Document</button>
+            <p id="doc-upload-status" class="status-banner"></p>
+          </form>
+        </div>
+        <div class="docs-list-section">
+          <h3>📑 Saved Family Documents</h3>
+          <div id="docs-grid" class="docs-grid">
+            <p class="empty-state">No documents uploaded yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: ADMIN APPROVALS -->
+  <section id="tab-admin" class="tab-section">
+    <div class="page-container">
+      <div class="upload-box">
+        <div class="card-badge">🛡️ Admin Control</div>
+        <h2>Member Access Requests</h2>
+        <p>Accept known family members so they can enter directly.</p>
+        <div id="requests-list" class="requests-list">
+          <p class="empty-state">No pending requests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
   <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
     <span class="lightbox-close">&times;</span>
     <img id="lightbox-img" src="" alt="Full View" />
     <p id="lightbox-caption"></p>
   </div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20"></script>
 </body>
 </html>
