@@ -620,9 +620,9 @@ body {
   padding: 2.5rem;
   grid-column: 1 / -1;
 }
-/* Mobile Screen - Full Photo, Clean Buttons & Clock */
+/* FINAL MOBILE FIX - Clear Photo, No Dark Modal, Visible Clock */
 @media (max-width: 768px) {
-  /* 1. Top Navbar & Buttons neat ga 2 lines lo */
+  /* 1. Navbar & Buttons neat ga */
   .navbar {
     padding: 8px 10px !important;
   }
@@ -644,17 +644,14 @@ body {
     padding: 5px 9px !important;
   }
 
-  /* 2. Photo chinnadi ayyi andharu kanipinchadaniki (<img> & background-image renditiki work avuthundi) */
-  #tab-home,
-  #tab-home > div {
+  /* 2. Photo full ga & bright ga kanipinchadaniki */
+  #tab-home {
     background-size: contain !important;
     background-repeat: no-repeat !important;
     background-position: center center !important;
-    background-color: #0f172a !important;
+    background-color: #f8fafc !important; /* Clean light background */
     height: calc(100vh - 105px) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    position: relative !important;
   }
 
   #tab-home img {
@@ -664,15 +661,21 @@ body {
     object-fit: contain !important;
   }
 
-  /* 3. Clock & Date bottom corner lo neat ga kanipinchadaniki */
-  .clock-container,
-  .analog-clock,
-  #clock-wrapper,
-  [class*="clock"],
-  [class*="date"] {
-    bottom: 18px !important;
-    right: 12px !important;
-    transform: scale(0.78) !important;
-    transform-origin: bottom right !important;
+  /* 3. Broken 'Full view' modal & dark overlay hide cheyyadaniki */
+  #image-modal,
+  .modal,
+  .lightbox {
+    display: none !important;
+  }
+
+  /* 4. Clock & Date clear ga, normal size lo kanipinchadaniki */
+  .clock-widget,
+  .analog-clock-container,
+  .clock-container {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 16px !important;
+    transform: none !important;
+    z-index: 50 !important;
   }
 }
