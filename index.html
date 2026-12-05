@@ -6,6 +6,27 @@
   <title>Our Family Space</title>
   <link rel="stylesheet" href="style.css?v=105" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    window.handleAccessSubmit = function(e) {
+      e.preventDefault();
+      var name = document.getElementById('gate-name-input').value.trim();
+      if (!name) return;
+      var lower = name.toLowerCase();
+      if (lower === 'santosh' || lower === 'sai santosh' || lower === 'sai santosh desaraju') {
+        localStorage.setItem('family_approved_name', name);
+        document.getElementById('access-gate').classList.add('hidden');
+        document.getElementById('main-app-wrapper').classList.remove('hidden');
+        var adminBtn = document.getElementById('admin-nav-btn');
+        if (adminBtn) adminBtn.classList.remove('hidden');
+        var activeDisp = document.getElementById('active-user-display');
+        if (activeDisp) activeDisp.textContent = name;
+        var uploadDisp = document.getElementById('upload-user-display');
+        if (uploadDisp) uploadDisp.textContent = name;
+      } else if (window.submitFamilyRequest) {
+        window.submitFamilyRequest(name);
+      }
+    };
+  </script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     .tab-section { display: none !important; }
@@ -147,7 +168,7 @@
       <div class="gate-icon">🔐</div>
       <h2>FamilySpace</h2>
       <p>Private Family Portal</p>
-      <form id="access-form">
+      <form id="access-form" onsubmit="handleAccessSubmit(event)">
         <div>
           <label for="gate-name-input" class="gate-label">Name :</label>
           <input type="text" id="gate-name-input" placeholder="Enter your name..." required maxlength="30" />
